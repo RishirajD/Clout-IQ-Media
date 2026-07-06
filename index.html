@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clout IQ Media - Static Template</title>
+
+  <style>
+    /* Infinite scroll keyframes */
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scroll-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .infinite-scroll {
+      display: flex;
+      width: 200%;
+      animation: scroll-left 30s linear infinite;
+    }
+    .infinite-scroll.reverse {
+      animation: scroll-right 30s linear infinite;
+    }
+    .brands-outer {
+      overflow: hidden;
+      width: 100%;
+      background: none;
+      padding: 16px 0;
+    }
+    .brands-scroll img {
+      height: 40px;
+      margin: 0 32px;
+      object-fit: contain;
+      filter: grayscale(0.5);
+      transition: filter 0.2s;
+    }
+    .brands-scroll img:hover {
+      filter: grayscale(0);
+    }
+    .categories-outer {
+      overflow: hidden;
+      width: 100%;
+      background: none;
+      margin-bottom: 8px;
+    }
+    .categories-scroll {
+      display: flex;
+      width: 200%;
+      gap: 32px;
+      padding: 16px 0;
+    }
+    .categories-scroll .category {
+      min-width: 120px;
+      text-align: center;
+      color: var(--primary);
+      margin: 0 16px;
+    }
+    .categories-scroll .category img {
+      width: 36px;
+      margin-bottom: 8px;
+    }
+    .categories-scroll .category span {
+      font-size: 0.98rem;
+    }
+    .categories-scroll.infinite-scroll {
+      animation: scroll-left 35s linear infinite;
+    }
+    .categories-scroll.infinite-scroll.reverse {
+      animation: scroll-right 35s linear infinite;
+    }
+
+    :root {
+      --primary: #0a1c3d;
+      --accent: #ff7a00;
+      --light: #fff;
+      --muted: #f5f6fa;
+      --text: #222;
+      --gray: #6c7a90;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    header {
+      background: var(--light);
+      padding: 24px 0 0 0;
+      box-shadow: 0 2px 8px rgba(10,28,61,0.04);
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      letter-spacing: 2px;
+    }
+    .logo img {
+      height: 88px;
+      display: block;
+    }
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: var(--primary);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover {
+      color: var(--accent);
+    }
+    .cta-btn {
+      background: var(--primary);
+      color: var(--light);
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover {
+      background: var(--accent);
+      color: var(--light);
+    }
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 0 32px 0;
+      gap: 32px;
+    }
+    .hero-text {
+      flex: 1 1 350px;
+      min-width: 300px;
+    }
+    .hero-text h1 {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin: 0 0 16px 0;
+      font-weight: 800;
+    }
+    .hero-text h1 span {
+      color: var(--accent);
+    }
+    .hero-text p {
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+    }
+    .hero-img {
+      flex: 1 1 350px;
+      min-width: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-img img {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(10,28,61,0.12);
+      z-index: 2;
+    }
+    .hero-img .circle {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 180px;
+      height: 180px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    /* Stats Bar */
+
+.stats-bar{
+    background:var(--primary);
+    padding:45px 20px;
+    margin:0 0 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat{
+    flex:1;
+    text-align:center;
+    position:relative;
+    padding:0 20px;
+}
+
+.stat:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    right:0;
+    top:10%;
+    width:1px;
+    height:80%;
+    background:rgba(255,255,255,.12);
+}
+
+.stat img{
+    width:42px;
+    margin-bottom:16px;
+}
+
+.stat strong{
+    display:block;
+    color:#fff;
+    font-size:2.1rem;
+    font-weight:700;
+    margin-bottom:8px;
+    line-height:1;
+}
+
+.stat span{
+    display:block;
+    color:#d6def3;
+    font-size:1rem;
+    line-height:1.4;
+}
+    /* Services */
+    .section-title {
+      text-align: center;
+      color: var(--primary);
+      margin: 48px 0 16px 0;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .services {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .service-card {
+      background: var(--light);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(10,28,61,0.06);
+      padding: 32px 24px;
+      flex: 1 1 220px;
+      min-width: 220px;
+      max-width: 260px;
+      text-align: center;
+    }
+    .service-card img {
+      width: 48px;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      color: var(--gray);
+      font-size: 0.98rem;
+    }
+    /* Horizontal Scroll Brands */
+    .brands-section {
+      margin: 32px 0;
+      text-align: center;
+    }
+    .brands-scroll {
+      display: flex;
+      width: 200%;
+      gap: 48px;
+      padding: 16px 0;
+    }
+    .brands-scroll img {
+      height: 40px;
+      object-fit: contain;
+      filter: grayscale(0.5);
+      transition: filter 0.2s;
+    }
+    .brands-scroll img:hover {
+      filter: grayscale(0);
+    }
+    .view-all-btn {
+      margin-top: 16px;
+      background: var(--accent);
+      color: var(--light);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+/* Why Choose Us */
+.why-section {
+  background: var(--primary);
+  color: var(--light);
+  padding: 80px 0;
+  margin: 48px 0 0 0;
+}
+
+.why-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 70px;
+}
+
+.why-left {
+  width: 35%;
+}
+
+.why-small-title {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.why-title {
+  text-align: left;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  margin: 18px 0;
+  color: var(--light);
+}
+
+.why-description {
+  color: #e0e6f6;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  font-size: 1rem;
+}
+
+.why-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  border: 2px solid rgba(255,255,255,.25);
+  color: var(--light);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.why-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--light);
+}
+
+.why-features {
+  width: 65%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0;
+}
+
+.why-card {
+  background: transparent;
+  padding: 28px;
+  text-align: left;
+  border-left: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  min-width: auto;
+  max-width: none;
+  border-radius: 0;
+}
+
+.why-card img {
+  width: 34px;
+  margin-bottom: 16px;
+}
+
+.why-card h4 {
+  color: var(--light);
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  color: #cfd8ef;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+    /* Categories Scroll */
+    .categories-section {
+      margin: 48px 0 0 0;
+      text-align: center;
+    }
+    .categories-scroll {
+      display: flex;
+      width: 200%;
+      gap: 32px;
+      padding: 16px 0;
+      justify-content: flex-start;
+    }
+    .category {
+      min-width: 80px;
+      text-align: center;
+      color: var(--primary);
+    }
+    .category img {
+      width: 36px;
+      margin-bottom: 8px;
+    }
+    .category span {
+      font-size: 0.98rem;
+    }
+    
+    /* ==========================
+   Process Section
+========================== */
+
+.process-section{
+    padding:80px 0;
+    text-align:center;
+    background:#fff;
+}
+
+.process-small-title{
+    color:var(--accent);
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+
+.process-title{
+    font-size:2.5rem;
+    font-weight:700;
+    color:var(--primary);
+    margin-bottom:70px;
+}
+
+.process-steps{
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    gap:20px;
+}
+
+/* Connecting Line */
+
+.process-steps::before{
+    content:"";
+    position:absolute;
+    top:24px;
+    left:6%;
+    width:88%;
+    height:2px;
+    background:#ececec;
+    z-index:0;
+}
+
+.process-step{
+    flex:1;
+    position:relative;
+    background:none;
+    padding:0 12px;
+    max-width:none;
+    min-width:160px;
+    z-index:2;
+}
+
+/* Number Circle */
+
+.process-number{
+    width:48px;
+    height:48px;
+    margin:0 auto 28px;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow:0 5px 15px rgba(10,28,61,.15);
+}
+
+/* Orange dots */
+
+.process-number::before,
+.process-number::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:8px;
+    height:8px;
+    background:var(--accent);
+    border-radius:50%;
+}
+
+.process-number::before{
+    left:-14px;
+}
+
+.process-number::after{
+    right:-14px;
+}
+
+.process-step h3{
+    margin:0 0 14px;
+    font-size:1.3rem;
+    color:var(--primary);
+    font-weight:700;
+}
+
+.process-step p{
+    margin:0;
+    color:var(--gray);
+    font-size:.97rem;
+    line-height:1.7;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.process-steps{
+    flex-wrap:wrap;
+    gap:40px;
+}
+
+.process-steps::before{
+    display:none;
+}
+
+.process-step{
+    flex:1 1 45%;
+}
+
+}
+
+@media(max-width:600px){
+
+.process-title{
+    font-size:2rem;
+}
+
+.process-step{
+    flex:1 1 100%;
+}
+
+}
+    
+    /* CTA Banner */
+
+.cta-banner{
+    position:relative;
+    background:#071B52;
+    border-radius:20px;
+    margin:60px 0;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:40px 50px;
+    min-height:220px;
+}
+
+.cta-banner-content{
+    width:72%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    z-index:2;
+}
+
+.cta-banner-text h2{
+    margin:0;
+    color:#fff;
+    font-size:2rem;
+    font-weight:700;
+    line-height:1.2;
+}
+
+.cta-banner-text p{
+    margin-top:12px;
+    color:#d6def3;
+    font-size:1.05rem;
+}
+
+.cta-banner-btn{
+    background:#ff7a00;
+    color:#fff;
+    border:none;
+    padding:18px 42px;
+    border-radius:8px;
+    font-size:1.05rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.cta-banner-btn:hover{
+    background:#ff8b1f;
+}
+
+.cta-banner-img{
+    position:absolute;
+    right:25px;
+    bottom:0;
+    height:250px;
+    z-index:2;
+}
+
+/* Orange Shape */
+
+.cta-banner::after{
+    content:"";
+    position:absolute;
+    right:-35px;
+    bottom:-35px;
+    width:170px;
+    height:170px;
+    background:#ff7a00;
+    border-radius:50%;
+    z-index:1;
+}
+
+/* Dot Pattern */
+
+.cta-banner::before{
+    content:"";
+    position:absolute;
+    right:180px;
+    top:35px;
+    width:120px;
+    height:90px;
+    opacity:.18;
+    background-image:radial-gradient(#fff 2px, transparent 2px);
+    background-size:16px 16px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .cta-banner{
+        padding:40px 30px;
+        min-height:auto;
+    }
+
+    .cta-banner-content{
+        width:100%;
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .cta-banner-img{
+        display:none;
+    }
+
+    .cta-banner-text h2{
+        font-size:1.7rem;
+    }
+
+}
+    
+ /* ==========================
+   Footer
+========================== */
+
+footer{
+    background:#fff;
+    color:#071B52;
+    padding:55px 0 20px;
+    margin-top:60px;
+}
+
+.footer-main{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1.2fr;
+    gap:40px;
+}
+
+.footer-col{
+    padding:0 30px;
+    position:relative;
+}
+
+.footer-col:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    right:0;
+    top:0;
+    width:1px;
+    height:140px;
+    background:rgba(7,27,82,.12);
+}
+
+.footer-logo{
+    margin-bottom:18px;
+}
+
+.footer-about p{
+    color:#071B52;
+    line-height:1.8;
+    font-size:.96rem;
+    margin-bottom:22px;
+}
+
+.footer-social{
+    display:flex;
+    gap:16px;
+}
+
+.footer-social a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.2s;
+}
+
+.footer-social img{
+    width: 22px;
+    height: auto;
+}
+
+.footer-social a:hover{
+    background:none;
+}
+
+.footer-col h3{
+    font-size:1.2rem;
+    margin-bottom:20px;
+    color:#071B52;
+}
+
+.footer-links a{
+    display:block;
+    color:#071B52;
+    margin-bottom:10px;
+    font-size:.96rem;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#ff7a00;
+}
+
+.footer-contact{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#071B52;
+    margin-bottom:16px;
+    font-size:.96rem;
+}
+
+.footer-contact img{
+    width:18px;
+}
+
+.footer-bottom{
+    margin-top:35px;
+    padding-top:18px;
+    border-top:1px solid rgba(7,27,82,.12);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#071B52;
+    font-size:.9rem;
+}
+
+.footer-bottom a{
+    color:#071B52;
+    margin:0 8px;
+}
+
+.footer-bottom a:hover{
+    color:#ff7a00;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.footer-main{
+    grid-template-columns:1fr 1fr;
+}
+
+.footer-col::after{
+    display:none;
+}
+
+.footer-bottom{
+    flex-direction:column;
+    gap:12px;
+    text-align:center;
+}
+
+}
+
+@media(max-width:600px){
+
+.footer-main{
+    grid-template-columns:1fr;
+}
+
+.footer-col{
+    padding:0;
+}
+
+}
+
+  @media (max-width: 900px) {
+  .hero,
+  .stats-bar,
+  .services,
+  .process-steps,
+  .footer-main,
+  .cta-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-img,
+  .hero-text {
+    min-width: 0;
+  }
+
+  /* Stats Bar */
+  .stats-bar{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px 0;
+    padding:35px 20px;
+  }
+
+  .stat{
+    flex:1 1 45%;
+    min-width:220px;
+  }
+
+  .stat:not(:last-child)::after{
+    display:none;
+  }
+
+  .why-wrapper {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .why-left,
+  .why-features {
+    width: 100%;
+  }
+  .why-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .why-title {
+    text-align: left;
+    font-size: 2.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .why-features {
+    grid-template-columns: 1fr;
+  }
+  .why-title {
+    font-size: 2rem;
+  }
+  .stats-bar{
+    padding:30px 15px;
+  }
+
+  .stat{
+    flex:1 1 100%;
+    padding:15px 0;
+  }
+
+  .stat strong{
+    font-size:1.8rem;
+  }
+}
+</style>
+<link rel="stylesheet" href="advanced.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo"><img src="assets/main logo 3.png" alt="Clout IQ Media"></div>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Our Work</a></li>
+          <li><a href="#">Influencers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </nav>
+      <button class="cta-btn">Let's Talk</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="container hero">
+    <div class="hero-text">
+      <h1>Where <span>Influence</span><br>Meets <span>Intelligence.</span></h1>
+      <p>CloutIQ Media is a data-powered influencer marketing agency that connects brands with the right creators to drive real impact and measurable results.</p>
+      <div class="hero-btns">
+        <button class="cta-btn">Explore Services</button>
+        <button class="cta-btn" style="background:var(--light);color:var(--accent);border:2px solid var(--accent);">Work With Us</button>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/1783305650701-un792n8s.png" alt="Influencer campaign showcase">
+      <div class="circle"></div>
+    </div>
+  </section>
+  <!-- Stats Bar -->
+<div class="stats-bar">
+
+  <div class="stat">
+    <img src="https://img.icons8.com/ios-filled/50/ff7a00/group-foreground-selected.png" alt="">
+    <strong>3,00,000+</strong>
+    <span>Influencers Onboarded</span>
+  </div>
+
+  <div class="stat">
+    <img src="https://img.icons8.com/ios-filled/50/ff7a00/star--v1.png" alt="">
+    <strong>20+</strong>
+    <span>Brands Partnered</span>
+  </div>
+
+  <div class="stat">
+    <img src="https://img.icons8.com/ios-filled/50/ff7a00/megaphone.png" alt="">
+    <strong>50+</strong>
+    <span>Campaigns Executed</span>
+  </div>
+
+  <div class="stat">
+    <img src="https://img.icons8.com/ios-filled/50/ff7a00/clock--v1.png" alt="">
+    <strong>24 Hrs</strong>
+    <span>Turnaround Time (TAT)</span>
+  </div>
+
+  <div class="stat">
+    <img src="https://img.icons8.com/ios-filled/50/ff7a00/database.png" alt="">
+    <strong>100+</strong>
+    <span>Categories Data</span>
+  </div>
+
+</div>
+
+  <!-- Services Section -->
+  <div class="container">
+    <div class="section-title">Our Services</div>
+    <div class="services">
+      <div class="service-card">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/search--v1.png" alt="Discovery">
+        <h3>Influencer Discovery & Management</h3>
+        <p>Find the perfect influencers with our AI-powered discovery and vetting process.</p>
+      </div>
+      <div class="service-card">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/megaphone.png" alt="Strategy">
+        <h3>Campaign Strategy & Execution</h3>
+        <p>End-to-end campaign planning and execution tailored to your goals.</p>
+      </div>
+      <div class="service-card">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/conference.png" alt="Collaboration">
+        <h3>Content & Creator Collaboration</h3>
+        <p>We manage creator collaborations that deliver authentic & engaging content.</p>
+      </div>
+      <div class="service-card">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/commercial.png" alt="Marketing">
+        <h3>Performance Marketing & Amplification</h3>
+        <p>Drive conversions and ROI with performance-focused influencer campaigns.</p>
+      </div>
+      <div class="service-card">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/combo-chart--v1.png" alt="Analytics">
+        <h3>Analytics & Reporting</h3>
+        <p>Real-time analytics and detailed reporting to measure every impact.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brands Section -->
+  <div class="brands-section">
+    <div style="font-weight:600;color:var(--accent);margin-bottom:8px;">BRANDS WE'VE WORKED WITH</div>
+    <div class="brands-outer">
+      <div class="brands-scroll infinite-scroll">
+        <img src="assets/agarolifestyle.com_Logo.jpg (1).png" alt="AGARO">
+        <img src="assets/1783269382764-4ljtsfqk.png" alt="mamaearth">
+        <img src="assets/dermaco1.png" alt="derma">
+        <img src="assets/bblunt.jpeg" alt="BBLUNT">
+        <img src="assets/SkinInspired.jpg (1).png" alt="SkinInspired">
+        <img src="assets/1783269382764-75an8paa.png" alt="ODEON">
+        <img src="assets/wink.png" alt="winq cosmetics">
+        <img src="assets/doctorseth.png" alt="Dr. Sheth's">
+        <img src="assets/1783269382765-nvemwndq.png" alt="Done">
+        <img src="assets/channels4_profile.jpg (1).png" alt="slurrp farm">
+        <!-- Duplicate for seamless scroll -->
+        <img src="assets/agarolifestyle.com_Logo.jpg (1).png" alt="AGARO">
+        <img src="assets/1783269382764-4ljtsfqk.png" alt="mamaearth">
+        <img src="assets/dermaco1.png" alt="derma">
+        <img src="assets/bblunt.jpeg" alt="BBLUNT">
+        <img src="assets/SkinInspired.jpg (1).png" alt="SkinInspired">
+        <img src="assets/1783269382764-75an8paa.png" alt="ODEON">
+        <img src="assets/wink.png" alt="winq cosmetics">
+        <img src="assets/doctorseth.png" alt="Dr. Sheth's">
+        <img src="assets/1783269382765-nvemwndq.png" alt="Done">
+        <img src="assets/channels4_profile.jpg (1).png" alt="slurrp farm">
+      </div>
+    </div>
+    <button class="view-all-btn">View All Brands</button>
+  </div>
+  
+<!-- Why Choose Us -->
+<div class="why-section">
+  <div class="container">
+
+    <div class="why-wrapper">
+
+      <!-- Left Side -->
+      <div class="why-left">
+        <span class="why-small-title">WHY CHOOSE CLOUTIQ?</span>
+
+        <h2 class="why-title">
+          Data. Creators.<br>
+          Results.
+        </h2>
+
+        <p class="why-description">
+          We combine data intelligence with creative storytelling to deliver
+          influencer campaigns that don't just reach audiences—they move them.
+        </p>
+
+        <a href="#" class="why-btn">
+          About CloutIQ →
+        </a>
+      </div>
+
+      <!-- Right Side -->
+      <div class="why-features">
+
+        <div class="why-card">
+          <img src="https://img.icons8.com/ios-filled/50/ff7a00/group-foreground-selected.png">
+          <h4>Vast Creator Network</h4>
+          <p>Access to 3,00,000+ influencers across YouTube, Instagram and every major niche.</p>
+        </div>
+
+        <div class="why-card">
+          <img src="https://img.icons8.com/ios-filled/50/ff7a00/artificial-intelligence.png">
+          <h4>Data-Driven Decisions</h4>
+          <p>AI-powered insights to find the right creators for the right audience.</p>
+        </div>
+
+        <div class="why-card">
+          <img src="https://img.icons8.com/ios-filled/50/ff7a00/checked-2--v1.png">
+          <h4>Proven Track Record</h4>
+          <p>20+ brands, 50+ successful campaigns, and counting.</p>
+        </div>
+
+        <div class="why-card">
+          <img src="https://img.icons8.com/ios-filled/50/ff7a00/clock--v1.png">
+          <h4>24/7 Operations</h4>
+          <p>We work 24-hours to deliver faster turnaround and seamless execution.</p>
+        </div>
+
+        <div class="why-card">
+          <img src="https://img.icons8.com/ios-filled/50/ff7a00/graph-report.png">
+          <h4>Transparent Reporting</h4>
+          <p>Real-time performance tracking and clear ROI measurement.</p>
+        </div>
+
+        <div class="why-card">
+          <img src="https://img.icons8.com/ios-filled/50/ff7a00/customer-support.png">
+          <h4>End-to-End Support</h4>
+          <p>From strategy to execution, we've got you covered.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+  <!-- Categories Section -->
+  <div class="categories-section">
+    <div style="font-weight:600;color:var(--accent);margin-bottom:8px;">CATEGORIES WE COVER</div>
+    <div class="categories-outer">
+      <div class="categories-scroll infinite-scroll">
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lipstick.png" alt="Beauty"><span>Beauty</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/t-shirt.png" alt="Fashion"><span>Fashion</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/sofa.png" alt="Lifestyle"><span>Lifestyle</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/star.png" alt="Celebrity"><span>Celebrity</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/doctor-male.png" alt="Doctor Profiles"><span>Doctor Profiles</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/apple.png" alt="Nutritionist"><span>Nutritionist</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/heart-health.png" alt="Health & Wellness"><span>Health & Wellness</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/laptop.png" alt="Tech & Gadget Review"><span>Tech & Gadget Review</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/basketball.png" alt="Sports & Athletes"><span>Sports & Athletes</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/dumbbell.png" alt="Fitness & Yoga"><span>Fitness & Yoga</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/airplane-take-off.png" alt="Travel Vlogs"><span>Travel Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/restaurant.png" alt="Food Vlogs"><span>Food Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/chef-hat.png" alt="Chef & Cooking"><span>Chef & Cooking</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/home.png" alt="Architects & Home Decor"><span>Architects & Home Decor</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/clapperboard.png" alt="Entertainment"><span>Entertainment</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lol.png" alt="Comedy"><span>Comedy</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/video-call.png" alt="Vlogs"><span>Vlogs</span></div>
+        <!-- Duplicate for seamless scroll -->
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lipstick.png" alt="Beauty"><span>Beauty</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/t-shirt.png" alt="Fashion"><span>Fashion</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/sofa.png" alt="Lifestyle"><span>Lifestyle</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/star.png" alt="Celebrity"><span>Celebrity</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/doctor-male.png" alt="Doctor Profiles"><span>Doctor Profiles</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/apple.png" alt="Nutritionist"><span>Nutritionist</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/heart-health.png" alt="Health & Wellness"><span>Health & Wellness</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/laptop.png" alt="Tech & Gadget Review"><span>Tech & Gadget Review</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/basketball.png" alt="Sports & Athletes"><span>Sports & Athletes</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/dumbbell.png" alt="Fitness & Yoga"><span>Fitness & Yoga</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/airplane-take-off.png" alt="Travel Vlogs"><span>Travel Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/restaurant.png" alt="Food Vlogs"><span>Food Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/chef-hat.png" alt="Chef & Cooking"><span>Chef & Cooking</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/home.png" alt="Architects & Home Decor"><span>Architects & Home Decor</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/clapperboard.png" alt="Entertainment"><span>Entertainment</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lol.png" alt="Comedy"><span>Comedy</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/video-call.png" alt="Vlogs"><span>Vlogs</span></div>
+      </div>
+    </div>
+    <div class="categories-outer">
+      <div class="categories-scroll infinite-scroll reverse">
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lipstick.png" alt="Beauty"><span>Beauty</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/t-shirt.png" alt="Fashion"><span>Fashion</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/sofa.png" alt="Lifestyle"><span>Lifestyle</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/star.png" alt="Celebrity"><span>Celebrity</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/doctor-male.png" alt="Doctor Profiles"><span>Doctor Profiles</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/apple.png" alt="Nutritionist"><span>Nutritionist</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/heart-health.png" alt="Health & Wellness"><span>Health & Wellness</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/laptop.png" alt="Tech & Gadget Review"><span>Tech & Gadget Review</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/basketball.png" alt="Sports & Athletes"><span>Sports & Athletes</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/dumbbell.png" alt="Fitness & Yoga"><span>Fitness & Yoga</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/airplane-take-off.png" alt="Travel Vlogs"><span>Travel Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/restaurant.png" alt="Food Vlogs"><span>Food Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/chef-hat.png" alt="Chef & Cooking"><span>Chef & Cooking</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/home.png" alt="Architects & Home Decor"><span>Architects & Home Decor</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/clapperboard.png" alt="Entertainment"><span>Entertainment</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lol.png" alt="Comedy"><span>Comedy</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/video-call.png" alt="Vlogs"><span>Vlogs</span></div>
+        <!-- Duplicate for seamless scroll -->
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lipstick.png" alt="Beauty"><span>Beauty</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/t-shirt.png" alt="Fashion"><span>Fashion</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/sofa.png" alt="Lifestyle"><span>Lifestyle</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/star.png" alt="Celebrity"><span>Celebrity</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/doctor-male.png" alt="Doctor Profiles"><span>Doctor Profiles</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/apple.png" alt="Nutritionist"><span>Nutritionist</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/heart-health.png" alt="Health & Wellness"><span>Health & Wellness</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/laptop.png" alt="Tech & Gadget Review"><span>Tech & Gadget Review</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/basketball.png" alt="Sports & Athletes"><span>Sports & Athletes</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/dumbbell.png" alt="Fitness & Yoga"><span>Fitness & Yoga</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/airplane-take-off.png" alt="Travel Vlogs"><span>Travel Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/restaurant.png" alt="Food Vlogs"><span>Food Vlogs</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/chef-hat.png" alt="Chef & Cooking"><span>Chef & Cooking</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/home.png" alt="Architects & Home Decor"><span>Architects & Home Decor</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/clapperboard.png" alt="Entertainment"><span>Entertainment</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/lol.png" alt="Comedy"><span>Comedy</span></div>
+        <div class="category"><img src="https://img.icons8.com/ios-filled/50/ff7a00/video-call.png" alt="Vlogs"><span>Vlogs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process Section -->
+<div class="process-section">
+
+  <div class="process-small-title">OUR PROCESS</div>
+  <div class="process-title">Simple Steps. Powerful Results.</div>
+
+  <div class="process-steps">
+
+    <div class="process-step">
+      <div class="process-number">1</div>
+      <h3>Understand</h3>
+      <p>We understand your brand, goals and target audience.</p>
+    </div>
+
+    <div class="process-step">
+      <div class="process-number">2</div>
+      <h3>Strategize</h3>
+      <p>We create a data-backed influencer strategy tailored to your needs.</p>
+    </div>
+
+    <div class="process-step">
+      <div class="process-number">3</div>
+      <h3>Execute</h3>
+      <p>We collaborate with the right creators and launch impactful campaigns.</p>
+    </div>
+
+    <div class="process-step">
+      <div class="process-number">4</div>
+      <h3>Track & Analyze</h3>
+      <p>Real-time tracking and analytics to measure performance.</p>
+    </div>
+
+    <div class="process-step">
+      <div class="process-number">5</div>
+      <h3>Optimize & Scale</h3>
+      <p>We optimize results and scale what works for maximum ROI.</p>
+    </div>
+
+  </div>
+
+</div>
+  <!-- CTA Banner -->
+<div class="container">
+  <div class="cta-banner">
+
+    <div class="cta-banner-content">
+
+      <div class="cta-banner-text">
+        <h2>Ready to Grow With the Power of Influence?</h2>
+        <p>Let's build campaigns that connect, engage and convert.</p>
+      </div>
+
+      <button class="cta-banner-btn">
+        Let's Talk →
+      </button>
+
+    </div>
+
+    <img src="assets/charector1.png" alt="Character" class="cta-banner-img">
+
+  </div>
+</div>
+
+  <!-- Footer -->
+<footer>
+
+  <div class="container footer-main">
+
+    <!-- Logo -->
+    <div class="footer-col footer-about">
+
+      <div class="footer-logo">
+        <img src="assets/ciqciq.jpeg" alt="Clout IQ Media" style="height:100px;">
+      </div>
+
+      <p>
+        CloutIQ Media is a data-powered influencer marketing agency that bridges creativity and analytics to deliver measurable impact.
+      </p>
+
+      <div class="footer-social">
+
+        <a href="#"><img src="https://img.icons8.com/ios-filled/50/ff7a00/instagram-new.png"></a>
+
+        <a href="#"><img src="https://img.icons8.com/ios-filled/50/ff7a00/youtube-play.png"></a>
+
+        <a href="#"><img src="https://img.icons8.com/ios-filled/50/ff7a00/linkedin.png"></a>
+
+        <a href="#"><img src="https://img.icons8.com/ios-filled/50/ff7a00/facebook-new.png"></a>
+
+      </div>
+
+    </div>
+    <!-- Quick Links -->
+
+    <div class="footer-col footer-links">
+
+      <h3>Quick Links</h3>
+
+      <a href="#">Home</a>
+
+      <a href="#">About Us</a>
+
+      <a href="#">Services</a>
+
+      <a href="#">Our Work</a>
+
+      <a href="#">Influencers</a>
+
+      <a href="#">Blog</a>
+
+      <a href="#">Contact Us</a>
+
+    </div>
+    <!-- Services -->
+
+    <div class="footer-col footer-links">
+
+      <h3>Services</h3>
+
+      <a href="#">Influencer Discovery</a>
+
+      <a href="#">Campaign Strategy</a>
+
+      <a href="#">Creator Collaboration</a>
+
+      <a href="#">Performance Marketing</a>
+
+      <a href="#">Analytics & Reporting</a>
+
+    </div>
+    <!-- Contact -->
+
+    <div class="footer-col footer-contact-col">
+
+      <h3>Contact Us</h3>
+
+      <div class="footer-contact">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/phone.png">
+        <span>+91 9876543210</span>
+      </div>
+
+      <div class="footer-contact">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/new-post.png">
+        <span>hello@cloutiqmedia.com</span>
+      </div>
+
+      <div class="footer-contact">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/marker.png">
+        <span>Mumbai, Maharashtra, India</span>
+      </div>
+
+      <div class="footer-contact">
+        <img src="https://img.icons8.com/ios-filled/50/ff7a00/help.png">
+        <span>24/7 Support</span>
+      </div>
+
+    </div>
+
+  </div>
+  <div class="container footer-bottom">
+
+      <span>© 2024 CloutIQ Media. All Rights Reserved.</span>
+
+      <div>
+
+        <a href="#">Privacy Policy</a>
+
+        |
+
+        <a href="#">Terms & Conditions</a>
+
+      </div>
+  </div>
+</footer>
+<script src="clount.js"></script>
+</body>
+</html>
